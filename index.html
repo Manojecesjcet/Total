@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Save Total</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 150px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Add Number</h1>
+
+  <input type="number" id="numberInput" placeholder="Enter number">
+  <button onclick="addNumber()">Add</button>
+
+  <h2>Total: <span id="total">0</span></h2>
+
+  <script>
+    // Load saved total when page opens
+    let total = localStorage.getItem("total");
+    if (total === null) {
+      total = 0;
+    } else {
+      total = Number(total);
+    }
+    document.getElementById("total").innerText = total;
+
+    function addNumber() {
+      let value = document.getElementById("numberInput").value;
+
+      if (value === "") {
+        alert("Enter a number");
+        return;
+      }
+
+      total = total + Number(value);
+
+      // Save total in browser
+      localStorage.setItem("total", total);
+
+      document.getElementById("total").innerText = total;
+      document.getElementById("numberInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
